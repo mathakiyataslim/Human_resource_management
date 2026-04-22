@@ -25,18 +25,11 @@ class UserController extends Controller
     {   
         $user = Auth::user();
 
-        $startMonth = now()->StartOfMonth();
-        $endMonth = now()->endOfMonth();
-
-        $moth_attendace = Attendance::where('user_id',auth()->id()->whereBetween('date',[$startMonth,$endMonth]));
-
-        $monthAttendance = Attendance::where('usre_id',auth()->id())
-        ->where
-        ;
+       
         
         $todayAttendance = Attendance::where('user_id',Auth::id())->where('date',date('Y-m-d'))->first();
 
-        return view('user.dashbord',compact('user','todayAttendance','moth_attendace'));
+        return view('user.dashbord',compact('user','todayAttendance'));
     }
     public function index(Request $request)
     {
