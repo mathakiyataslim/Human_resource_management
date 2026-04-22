@@ -26,7 +26,6 @@ class AttendanceController extends Controller
         return view('admin.attendance.create', compact('users'));
     }
 
-    public function store(Request $request) {}
 
     public function Check_in(Request $request)
     {

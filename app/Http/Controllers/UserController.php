@@ -13,6 +13,9 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Spatie\Permission\Models\Role;
 use App\Models\Attendance;
+
+use function Symfony\Component\Clock\now;
+
 class UserController extends Controller
 {
     /**
@@ -22,9 +25,18 @@ class UserController extends Controller
     {   
         $user = Auth::user();
 
+        $startMonth = now()->StartOfMonth();
+        $endMonth = now()->endOfMonth();
+
+        $moth_attendace = Attendance::where('user_id',auth()->id()->whereBetween('date',[$startMonth,$endMonth]));
+
+        $monthAttendance = Attendance::where('usre_id',auth()->id())
+        ->where
+        ;
+        
         $todayAttendance = Attendance::where('user_id',Auth::id())->where('date',date('Y-m-d'))->first();
 
-        return view('user.dashbord',compact('user','todayAttendance'));
+        return view('user.dashbord',compact('user','todayAttendance','moth_attendace'));
     }
     public function index(Request $request)
     {

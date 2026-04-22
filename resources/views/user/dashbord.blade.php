@@ -2,15 +2,7 @@
 @section('title', 'My Dashboard')
 @section('page_title', 'My Dashboard')
 
-@push('styles')
-<style>
- 
-</style>
-@endpush
-
 @section('content')
-
-
 
 {{-- ══ HERO ══ --}}
 <div class="hero-user mb-4">
@@ -37,102 +29,66 @@
             <i class="bi bi-diagram-3 me-1"></i>{{ $user->department->name ?? '—' }}
           </span>
         </div>
-        {{-- Mini progress --}}
-        <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 12px;display:inline-block;">
-          <div style="font-size:.58rem;color:rgba(255,255,255,.45);margin-bottom:4px;">Monthly Attendance</div>
-          <div class="att-hero-bar">
-            <div class="att-hero-fill" style="width:%;"></div>
-          </div>
-          <div style="font-size:.63rem;color:#86efac;font-weight:700;margin-top:3px;">
-            days
-          </div>
-        </div>
+    
       </div>
     </div>
 
     {{-- Right: Clock Widget --}}
     <div class="clock-card">
       <div style="font-size:.6rem;color:rgba(255,255,255,.4);margin-bottom:2px;">{{ now()->format('l, d F Y') }}</div>
-      <div class="clock-val" id="liveClock">--:--:-- --</div>
 
+      <div class="work-timer">
+        <span class="w-pulse"></span>
+        Working: <b id="workTimer">{{ $todayAttendance->total_minutes ?? 0 }}</b>
+      </div>
 
-    
-        <div class="work-timer">
-          <span class="w-pulse"></span>
-          Working: <b id="workTimer">00:00:00</b>
-        </div>
-     
       @if(!$todayAttendance)
 
-  {{-- ❌ Not Clocked In --}}
-  <form action="{{route('Check_in.save')}}" method="POST">
-    @csrf
-    <button type="submit" class="btn-ci">
-      <i class="bi bi-box-arrow-in-right"></i> Clock In
-    </button>
-  </form>
-  <div class="ci-sub">Not clocked in yet today</div>
+      {{--  Not Clocked In --}}
+      <form action="{{route('Check_in.save')}}" method="POST">
+        @csrf
+        <button type="submit" class="btn-ci">
+          <i class="bi bi-box-arrow-in-right"></i> Clock In
+        </button>
+      </form>
+      <div class="ci-sub">Not clocked in yet today</div>
 
-@elseif(!$todayAttendance->check_out)
+      @elseif(!$todayAttendance->check_out)
 
-  {{-- ✅ Clocked In --}}
-  <form action="{{route('check_out.save')}}" method="POST">
-    @csrf
-    <button type="submit" class="btn-co">
-      <i class="bi bi-box-arrow-right"></i> Clock Out
-    </button>
-  </form>
+      {{--  Clocked In --}}
+      <form action="{{route('check_out.save')}}" method="POST">
+        @csrf
+        <button type="submit" class="btn-co">
+          <i class="bi bi-box-arrow-right"></i> Clock Out
+        </button>
+      </form>
 
-  <div class="ci-sub">
-    Clocked in at 
-    <b>{{ \Carbon\Carbon::parse($todayAttendance->check_in)->format('h:i A') }}</b>
-  </div>
+      <div class="ci-sub">
+        Clocked in at
+        <b>{{ \Carbon\Carbon::parse($todayAttendance->check_in)->format('h:i A') }}</b>
+      </div>
 
-@else
+      @else
 
-  {{-- 🎉 Day Complete --}}
-  <div class="btn-done">
-    <i class="bi bi-check-circle-fill me-1"></i> Day Complete
-  </div>
+      {{--  Day Complete --}}
+      <div class="btn-done">
+        <i class="bi bi-check-circle-fill me-1"></i> Day Complete
+      </div>
 
-    @if($todayAttendance && $todayAttendance->check_out)
-  <div class="ci-sub">
-   
-   check Out: 
-    <b style="color:#fca5a5;">
-       {{ gmdate('H:i:s', $todayAttendance->total_minutes * 60) }}
-    </b>
-    @endif
-  </div>
+      @if($todayAttendance && $todayAttendance->check_out)
+      <div class="ci-sub">
 
-@endif
+        check Out:
+        <b style="color:#fca5a5;">
+          {{ gmdate('H:i:s', $todayAttendance->total_minutes * 60) }}
+        </b>
+        @endif
+      </div>
+
+      @endif
     </div>
 
   </div>
-</div>
-
-{{-- ══ STAT CARDS ══ --}}
-<div class="row g-3 mb-4">
-
-
-  <div class="col-6 col-md-3">
-    <div class="stat-card">
-      <div class="d-flex align-items-start justify-content-between mb-2">
-        <div class="sc-ic" style="background:;">
-          <i class="bi " style="color:;font-size:.9rem;"></i>
-        </div>
-        <span style="font-size:.58rem;font-weight:700;padding:2px 7px;border-radius:20px;background:;color:;">
-
-        </span>
-      </div>
-      <div class="sc-lbl"></div>
-      <div class="sc-val"></div>
-      <div class="sc-prog">
-        <div class="sc-prog-fill" style="width:%;background:;"></div>
-      </div>
-    </div>
-  </div>
-
 </div>
 
 {{-- ══ MID ROW ══ --}}
