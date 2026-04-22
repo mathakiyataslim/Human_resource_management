@@ -1,3 +1,24 @@
+# HRMS Project
+
+## About Project
+This is my Human Resource Management System project. I have recently started working on this and still improving it step by step.
+
+## What I have done till now
+- Created project using Laravel
+- Working on employee management
+- Started attendance system
+- Basic UI design using HTML, CSS and Bootstrap
+
+## Technology Used
+- Laravel (PHP)
+- MySQL
+- HTML, CSS, Bootstrap
+
+## Project Status
+This project is currently in progress. I am still learning and adding new features.
+
+## Note
+This is a learning project and I am continuously trying to improve it.
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
