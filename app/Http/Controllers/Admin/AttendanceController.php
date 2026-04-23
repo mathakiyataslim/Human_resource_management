@@ -63,23 +63,16 @@ class AttendanceController extends Controller
             if($check_in -> gt(Carbon::parse('09:30'))){
                 $status = 'late';
             }
-            elseif($total_minutes < 300){
+
+            if($total_minutes < 300){
                 $status = "half_day";
             }
-            elseif($total_minutes >= 430){
-               
-                $status = "present";
-            }
-            else{
-                $status = "leave";
-            }
-
+            
                 $attandance->update([
                     'check_out' => $check_out,
                     'total_minutes' => $total_minutes,
                     'status' =>$status, 
                 ]);
-
     
         }
 

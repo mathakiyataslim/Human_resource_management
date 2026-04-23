@@ -23,10 +23,7 @@ class UserController extends Controller
      */
     public function dashbord()
     {   
-        $user = Auth::user();
-
-       
-        
+        $user = Auth::user(); 
         $todayAttendance = Attendance::where('user_id',Auth::id())->where('date',date('Y-m-d'))->first();
 
         return view('user.dashbord',compact('user','todayAttendance'));
